@@ -1,19 +1,39 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080b14">
-  <title>Rally AI | Tennis Swing Analysis &amp; Journal</title>
-  <meta name="description" content="Analyze your tennis swing from iPhone video with Rally Pro. See your movement, find one coaching cue for practice, and keep a free journal of your court time.">
-  <meta property="og:title" content="Rally AI | Tennis Swing Analysis &amp; Journal">
-  <meta property="og:description" content="Analyze your tennis swing from iPhone video with Rally Pro. See your movement, find one coaching cue for practice, and keep a free journal of your court time.">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#040912" />
+    <title>Rally AI — Tennis & Pickleball Swing Analysis</title>
+    <meta
+      name="description"
+      content="Record a tennis or pickleball swing, review your contact frame and bring a personalized practice cue to court. Explore both Rally AI apps for iPhone and Apple Watch."
+    />
+    <link rel="icon" href="media/tennis.webp" />
+    <link
+      rel="preload"
+      href="media/sans.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="media/italic.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="rally-home.js"></script>
+  <meta property="og:title" content="Rally AI — Tennis &amp; Pickleball Swing Analysis">
+  <meta property="og:description" content="Record a tennis or pickleball swing, review your contact frame and bring a personalized practice cue to court. Explore both Rally AI apps for iPhone and Apple Watch.">
   <meta property="og:site_name" content="Rally AI">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://therallyai.com/">
   <meta property="og:url" content="https://therallyai.com/">
-  <meta property="og:image" content="https://therallyai.com/assets/icon.png">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://therallyai.com/media/court.webp">
+  <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -22,168 +42,245 @@
     "url": "https://therallyai.com/"
   }
   </script>
-  <link rel="icon" href="assets/icon.png">
-  <link rel="stylesheet" href="technology.css">
-  <link rel="stylesheet" href="walkthrough.css">
-  <script src="technology.js" defer></script>
-</head>
-<body id="top">
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="shell nav-row">
-      <a class="brand" href="#top" aria-label="Rally AI home"><img src="assets/mark.png" width="33" height="33" alt=""><span>Rally <b>AI</b></span></a>
-      <nav aria-label="Main navigation" id="main-nav"><a href="#technology">Technology</a><a href="#journal">Journal</a><a href="#faq">FAQ</a></nav>
-      <div class="header-actions">
-        <a class="button header-download" href="https://apps.apple.com/app/id6791074738">Get Rally <span class="arrow up-right" aria-hidden="true"></span></a>
-        <button class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="main-nav" aria-expanded="false" hidden><span aria-hidden="true"></span></button>
-      </div>
-    </div>
-  </header>
-
-  <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-art" aria-hidden="true">
-        <img src="assets/contact-study.webp" srcset="assets/contact-study-small.webp 768w, assets/contact-study.webp 1536w" sizes="(max-width: 680px) 100vw, 72vw" width="1536" height="1024" alt="" fetchpriority="high">
-      </div>
-      <div class="shell hero-inner">
-        <div class="hero-copy">
-          <p class="hero-label label"><span class="signal" aria-hidden="true"></span>Computer vision for tennis</p>
-          <h1 id="hero-title">See what<br>you <em>felt.</em></h1>
-          <p class="hero-description">Film a swing on your iPhone. Rally tracks how you load, turn and move through contact, then gives you one coaching cue for your next session.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="https://apps.apple.com/app/id6791074738">Get Rally for iPhone <span class="arrow up-right" aria-hidden="true"></span></a>
-            <a class="text-button" href="#technology">See the breakdown <span class="arrow down" aria-hidden="true"></span></a>
-          </div>
-        </div>
-        <a class="film-launch" href="#demo-motion" id="hero-film">
-          <span class="film-still"><img src="assets/demo/indoor-rally-thumbnail.jpg" width="400" height="244" alt=""><span class="play-glyph" aria-hidden="true"></span></span>
-          <span class="film-caption"><span>Indoor rally</span><strong>Play the motion overlay</strong></span>
-        </a>
-      </div>
-    </section>
-
-    <div class="stroke-strip"><div class="shell stroke-row">
-      <span class="label">Strokes we analyze</span>
-      <ul><li>Forehand</li><li>Backhand</li><li>Serve</li></ul>
-    </div></div>
-
-    <section class="walkthrough" id="technology" aria-labelledby="technology-title">
-      <div class="shell">
-        <div class="walk-intro">
-          <div>
-            <p class="label">Inside the analysis</p>
-            <h2 id="technology-title">Anatomy of a <em>forehand.</em></h2>
-          </div>
-          <p class="walk-deck">Start with a video. Watch this forehand unfold, find one detail to practice, and see how Rally tracks your scores over time.</p>
-        </div>
-        <div class="demo">
-          <div class="demo-controls" role="tablist" aria-label="Analysis walkthrough" hidden>
-            <button type="button" role="tab" id="tab-motion" aria-controls="demo-motion" aria-selected="true"><span class="walk-icon motion" aria-hidden="true"></span>Motion overlay</button>
-            <button type="button" role="tab" id="tab-feedback" aria-controls="demo-feedback" aria-selected="false" tabindex="-1"><span class="walk-icon report" aria-hidden="true"></span>Coaching feedback</button>
-            <button type="button" role="tab" id="tab-progress" aria-controls="demo-progress" aria-selected="false" tabindex="-1"><span class="walk-icon progress" aria-hidden="true"></span>Swing progress</button>
-          </div>
-          <div class="demo-panels">
-            <section class="demo-panel" id="demo-motion" aria-labelledby="motion-title">
-              <div class="walk-stage demo-media">
-                <video width="810" height="1440" controls playsinline preload="metadata" poster="assets/demo/indoor-rally-skeleton-poster.jpg" aria-label="Indoor practice rally with skeleton tracking on the near-court player">
-                  <source src="assets/demo/indoor-rally-skeleton.mp4" type="video/mp4">
-                  <a href="assets/demo/indoor-rally-skeleton.mp4">Open the motion overlay video</a>
-                </video>
-              </div>
-              <div class="demo-copy">
-                <h3 id="motion-title">Follow the turn.</h3>
-                <p>Rally’s pose tracking estimates joint positions frame by frame. Watch the near player bend his knees, then follow the turn of his hips and shoulders through the forehand.</p>
-                <a class="rally-reel" href="https://www.instagram.com/p/De1AapiJLVA/">Watch Rally on Instagram <span class="arrow up-right" aria-hidden="true"></span></a>
-              </div>
-            </section>
-            <section class="demo-panel" id="demo-feedback" aria-labelledby="feedback-title">
-              <div class="demo-copy coach-note">
-                <h3 id="feedback-title"><img src="assets/mark.png" alt="" width="26" height="26">Rally AI Advanced Coaching</h3>
-                <blockquote>
-                  <p>“You’ve got a smooth forehand. <em>Stay low a beat longer</em> as your hips turn. Meet the ball out front and let the racket follow it toward your target.”</p>
-                </blockquote>
-              </div>
-              <div class="walk-stage coach-visual">
-                <div class="stroke-sequence">
-                  <figure>
-                    <div class="coach-frame knee-cue">
-                      <img src="assets/demo/forehand-load.webp" width="520" height="680" loading="lazy" alt="A ring highlights the player’s bent knee as he loads the forehand.">
-                    </div>
-                    <figcaption>Hold the knee bend</figcaption>
-                  </figure>
-                  <figure>
-                    <div class="coach-frame extension-cue">
-                      <img src="assets/demo/forehand-contact.webp" width="520" height="680" loading="lazy" alt="A ring highlights the racket hand out in front just after the ball leaves the strings.">
-                    </div>
-                    <figcaption>Extend out front</figcaption>
-                  </figure>
-                </div>
-              </div>
-            </section>
-            <section class="demo-panel" id="demo-progress" aria-labelledby="progress-title">
-              <div class="walk-stage">
-                <figure class="progress-example">
-                  <img src="assets/demo/score-progression.webp" width="900" height="572" loading="lazy" alt="Example of eight forehand scores. The latest swing earns the highest score, 95/100.">
-                  <figcaption>Example forehand history</figcaption>
-                </figure>
-              </div>
-              <div class="demo-copy">
-                <h3 id="progress-title">Does the change hold?</h3>
-                <p>After a few sessions with the same cue, revisit your forehand scores. Rally charts each stroke separately, so you can see how one forehand compares with the next.</p>
-              </div>
-            </section>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="journal-section" id="journal" aria-labelledby="journal-title">
-      <div class="shell journal-inner">
-        <div class="journal-copy">
-          <p class="label"><span class="signal" aria-hidden="true"></span>Free tennis journal</p>
-          <h2 id="journal-title">Your season,<br> <em>on record.</em></h2>
-          <p>Log a lesson, an evening hit or a three-set match on iPhone. Start a tennis workout on Apple Watch to time a session from your wrist. Your calendar keeps those hours alongside your saved swing analyses.</p>
-        </div>
-        <figure class="journal-stage">
-          <div class="court-lines" aria-hidden="true"><i></i></div>
-          <img class="journal-phone" src="assets/calendar-current.webp" width="676" height="1372" loading="lazy" alt="Rally’s October tennis calendar with logged sessions and a court-time summary">
-          <img class="journal-watch" src="assets/watch-light.webp" width="1254" height="1254" loading="lazy" alt="Rally’s Start tennis workout on Apple Watch">
-        </figure>
-      </div>
-    </section>
-
-    <section class="faq-section shell section" id="faq" aria-labelledby="faq-title"><div class="faq-intro"><h2 id="faq-title">Before you<br><em>hit record.</em></h2><p>Have another question?<br><a href="mailto:rallyai.app@gmail.com">Email Rally</a></p></div><div class="faqs">
-      <details><summary>Can I use a video I already have?</summary><p>Yes. Choose a clip from your iPhone or record a swing in Rally. The framing guide shows where to set the camera for each stroke. If Rally can’t see enough of the movement, it may decline the clip.</p></details>
-      <details><summary>Which strokes can I analyze?</summary><p>Rally Pro analyzes forehands, two-handed backhands and serves. Choose the stroke you want to work on before you submit the clip.</p></details>
-      <details><summary>Do I need an Apple Watch?</summary><p>Your iPhone is all you need for swing analysis. Rally runs on iOS 17 or later and uses an internet connection to analyze a clip. If you track court time from your wrist, the Apple Watch companion requires watchOS 10 or later.</p></details>
-      <details><summary>What’s free, and what comes with Pro?</summary><p>The tennis journal is free. Rally Pro adds new swing analyses, personalized coaching cues and analysis video exports. You keep access to your journal and saved results after Pro expires. Monthly and annual plans renew automatically unless canceled. The app shows your price, trial eligibility and billing terms before purchase.</p></details>
-      <details><summary>Where does my swing video go?</summary><p>For swing analysis, Rally removes the audio on your iPhone before uploading the clip for processing. Your saved swing history stays on your iPhone. Standalone local video modes handle footage differently. The <a href="privacy.html">Privacy Policy</a> explains how Rally processes, retains and deletes data.</p></details>
-      <details><summary>Who is Rally for?</summary><p>Rally is for players 18 and older who want something specific to work on between lessons or hitting sessions. Use the feedback alongside in-person coaching. Analysis can be imperfect, and Rally flags or declines clips when tracking confidence or video quality is too low.</p></details>
-    </div></section>
-
-    <section class="closing" aria-labelledby="closing-title">
-      <div class="closing-lines court-lines" aria-hidden="true"><i></i></div>
-      <div class="shell closing-inner">
-        <div><h2 id="closing-title">Take one cue <em>to court.</em></h2>
-          <p>Start your free tennis journal on iPhone. Add Rally Pro when you’re ready to analyze a swing.</p></div>
-        <a class="button button-primary" href="https://apps.apple.com/app/id6791074738">Download on the App Store <span class="arrow up-right" aria-hidden="true"></span></a>
-      </div>
-    </section>
-  </main>
-  <footer class="site-footer">
-    <div class="shell footer-row">
-      <a class="brand" href="#top"><img src="assets/mark.png" width="29" height="29" alt=""><span>Rally <b>AI</b></span></a>
-      <nav aria-label="Footer">
-        <a href="support.html">Support</a><a href="privacy.html">Privacy</a>
-        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms</a>
-        <a href="https://www.instagram.com/rallyconfidential/">Instagram</a>
+  </head>
+  <body>
+    <a class="skip" href="#how">Skip to how it works</a>
+    <header id="top">
+      <picture
+        ><source
+          media="(max-width:800px), (max-width:1100px) and (orientation:portrait)"
+          srcset="media/mobile.webp" />
+        <img
+          class="court"
+          src="media/court.webp"
+          fetchpriority="high"
+          alt="A felt tennis ball and a perforated pickleball in sunlight on a blue court"
+      /></picture>
+      <nav aria-label="Main">
+        <a class="brand" href="#top"
+          ><img src="media/mark.png" alt="" />Rally AI</a
+        >
+        <a href="#how">How it works</a><a href="#watch">Apple Watch</a
+        ><a href="#faq">FAQ</a>
       </nav>
-      <small>© 2026 Rally AI</small>
-    </div>
-  </footer>
-  <dialog class="film-dialog" aria-labelledby="film-title">
-    <div class="film-heading"><h2 id="film-title">Indoor rally · Motion overlay</h2><form method="dialog"><button class="close-film" aria-label="Close video" autofocus>×</button></form></div>
-    <video controls playsinline preload="none" width="810" height="1440" poster="assets/demo/indoor-rally-skeleton-poster.jpg" aria-label="Indoor practice rally with skeleton tracking on the near-court player"><source src="assets/demo/indoor-rally-skeleton.mp4" type="video/mp4"></video>
-  </dialog>
-</body>
+      <div class="intro">
+        <h1>Two sports.<br />One smarter<br />way to <em>improve.</em></h1>
+        <p>
+          Record your swing. Get personalized AI feedback. Know exactly what to
+          practice next.
+        </p>
+        <div class="stores">
+          <a
+            href="https://apps.apple.com/us/app/rally-ai-tennis-tracker/id6791074738"
+            ><img src="media/tennis.webp" alt="" /><span
+              ><small>App Store</small>Rally AI Tennis</span
+            ><b aria-hidden="true">↗</b></a
+          >
+          <a
+            href="https://apps.apple.com/us/app/rally-ai-pickleball/id6843143985"
+            ><img src="media/pickleball.webp" alt="" /><span
+              ><small>App Store</small>Rally AI Pickleball</span
+            ><b aria-hidden="true">↗</b></a
+          >
+        </div>
+      </div>
+    </header>
+    <main>
+      <div id="how">
+        <div class="sticky">
+          <div class="switch" role="group" aria-label="Choose a sport">
+            <button aria-pressed="true">Tennis</button
+            ><button aria-pressed="false">Pickleball</button>
+          </div>
+        </div>
+        <section class="pair capture">
+          <div>
+            <span class="tag">01 — <span data-sport>Tennis</span></span>
+            <h2>Record your <em>swing.</em></h2>
+            <p>Capture a video or upload one from your camera roll.</p>
+            <a
+              class="inline"
+              id="active"
+              href="https://apps.apple.com/us/app/rally-ai-tennis-tracker/id6791074738"
+              >Get Rally AI <span data-sport>Tennis</span> ↗</a
+            >
+          </div>
+          <div class="phones">
+            <div>
+              <img
+                data-shot="progress"
+                src="media/tennis-progress.webp"
+                alt="Progress chart comparing sample swings"
+                loading="lazy"
+              />
+            </div>
+            <div>
+              <img
+                data-shot="swing"
+                src="media/tennis-swing.webp"
+                alt="Swing replay showing the contact frame"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </section>
+        <section class="pair review">
+          <div>
+            <span class="tag">02 — <span data-sport>Tennis</span></span>
+            <h2>See what to <em>improve.</em></h2>
+            <p>
+              Watch an actual skeleton overlay, explore the contact frame and
+              understand your technique.
+            </p>
+            <div class="controls" role="group" aria-label="Review mode">
+              <button aria-pressed="true">Skeleton</button
+              ><button aria-pressed="false">Contact frame</button>
+            </div>
+            <p id="tip" aria-live="polite"></p>
+          </div>
+          <div class="demo">
+            <video
+              preload="none"
+              playsinline
+              muted
+              controls
+              poster="media/forehand-load.webp"
+              src="media/overlay.mp4"
+              aria-label="Tennis skeleton overlay. Follow the near player's shoulders and hips as he turns into a forehand."
+            ></video>
+            <div class="frames" hidden>
+              <img src="media/forehand-contact.webp" alt="Contact" />
+              <div class="controls" role="group" aria-label="Compare frames">
+                <button aria-pressed="false">Load</button
+                ><button aria-pressed="true">Contact</button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="pair practice">
+          <div>
+            <span class="tag">03 — <span data-sport>Tennis</span></span>
+            <h2>Take it to <em>court.</em></h2>
+            <p>Get actionable feedback and track your improvement over time.</p>
+          </div>
+          <figure>
+            <img
+              data-shot="contact"
+              src="media/tennis-contact.webp"
+              alt="Two-handed backhand at contact"
+              loading="lazy"
+            />
+            <figcaption>
+              <span class="tag">Sample coaching cue</span>Set your feet before
+              contact.
+            </figcaption>
+          </figure>
+        </section>
+        <section class="pair wrist" id="watch">
+          <div>
+            <span class="tag"
+              >Apple Watch · <span data-sport>Tennis</span></span
+            >
+            <h2>Play more.<br />Track <em>effortlessly.</em></h2>
+            <p>
+              Start a session on your wrist. Rally automatically estimates
+              forehands and backhands as you play.
+            </p>
+            <div class="stats">
+              <div><strong id="duration">24:18</strong>Court time</div>
+              <div><strong>31</strong>Forehands</div>
+              <div><strong>17</strong>Backhands</div>
+            </div>
+            <small>Sample session · Stroke counts are estimates.</small>
+          </div>
+          <img
+            data-shot="watch"
+            src="media/tennis-watch.webp"
+            alt="Rally workout on Apple Watch"
+            loading="lazy"
+          />
+        </section>
+      </div>
+      <section id="faq">
+        <h2>Questions<em>?</em></h2>
+        <div>
+          <details>
+            <summary>Which app should I choose?</summary>
+            <p>
+              Choose Tennis for forehands, two-handed backhands and serves.
+              Choose Pickleball to review paddle contact and revisit saved
+              swings in your practice calendar. Both apps are for adults 18 and
+              older.
+            </p>
+          </details>
+          <details>
+            <summary>What does Rally Pro include?</summary>
+            <p>
+              New Tennis players need a trial or subscription to finish setup.
+              Pro includes new swing scores, personalized feedback and analysis
+              video exports. Your Tennis journal and saved reports stay
+              accessible after Pro expires. Pickleball requires active Pro
+              access to use the app.
+            </p>
+          </details>
+          <details>
+            <summary>How much does it cost?</summary>
+            <p>
+              Both US listings show $14.99 monthly and $119.99 annually.
+              Eligible subscribers may get a free trial. Check your local price
+              and trial terms before purchase. Apple bills your account and
+              plans renew automatically unless canceled. Manage or cancel in
+              your Apple Account subscriptions.
+            </p>
+          </details>
+          <details>
+            <summary>Do I need an Apple Watch?</summary>
+            <p>
+              No. Record or import a swing on iPhone. For automatic stroke
+              estimates, wear your paired Watch on your racket or paddle wrist.
+              The Watch can miss strokes or count other movements.
+            </p>
+          </details>
+          <details>
+            <summary>How does Rally handle my video?</summary>
+            <p>
+              Tennis removes audio before uploading a swing for analysis. Its
+              standalone skeleton overlay runs on your iPhone. See the
+              <a href="https://therallyai.com/privacy.html">privacy policy</a>
+              for how Rally handles and retains data.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section id="download">
+        <h2>Ready to improve?<br /><em>Choose your game.</em></h2>
+        <div class="stores">
+          <a
+            href="https://apps.apple.com/us/app/rally-ai-tennis-tracker/id6791074738"
+            ><img src="media/tennis.webp" alt="" /><span
+              ><small>App Store</small>Rally AI Tennis</span
+            ><b aria-hidden="true">↗</b></a
+          >
+          <a
+            href="https://apps.apple.com/us/app/rally-ai-pickleball/id6843143985"
+            ><img src="media/pickleball.webp" alt="" /><span
+              ><small>App Store</small>Rally AI Pickleball</span
+            ><b aria-hidden="true">↗</b></a
+          >
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a class="brand" href="#top"
+        ><img src="media/mark.png" alt="" />Rally AI</a
+      >
+      <a href="https://therallyai.com/support.html">Support</a>
+      <a href="https://therallyai.com/privacy.html">Privacy</a>
+      <a
+        href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+        >Terms</a
+      >
+      <a href="https://www.instagram.com/rallyconfidential/">Instagram ↗</a>
+    </footer>
+  </body>
 </html>
