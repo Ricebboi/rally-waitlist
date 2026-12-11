@@ -425,7 +425,7 @@ video {
 .pickle .frames img {
   width: 100%;
   max-height: none;
-  aspect-ratio: 656 / 468;
+  aspect-ratio: 764 / 546;
 }
 figure {
   background: #0d192a;

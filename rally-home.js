@@ -8,10 +8,10 @@ const tennis = {
   label: video.getAttribute("aria-label"),
 };
 const pickleball = {
-  src: "media/pickleball-overlay.mp4",
-  poster: "media/pickleball-poster.webp",
+  src: "media/pickleball-ppa.mp4",
+  poster: "media/pickleball-ppa-poster.webp",
   label:
-    "Pickleball skeleton overlay. Watch the near player lunge and recover between shots.",
+    "Pickleball skeleton overlay. Follow the player in red as he steps into a forehand and recovers.",
 };
 const frame = $(".frames img");
 const practice = $('[data-shot="contact"]');
@@ -19,8 +19,8 @@ const cue = $("#cue");
 const tennisAlt = practice.alt;
 const tennisCue = cue.textContent;
 const contactAlt =
-  "The yellow ball meets the top edge of the black paddle on a running pickleball forehand.";
-const contactFile = "pickleball-contact-forehand";
+  "The player in red stretches to his right as the yellow ball meets the rim of his black paddle.";
+const contactFile = "pickleball-ppa-contact";
 const choices = $$(".switch button");
 const modes = $$(".review > div:first-child button");
 const shots = $$(".frames button");
@@ -36,13 +36,13 @@ function showFrame(i) {
   frame.src =
     "media/" +
     (pickle
-      ? ["pickleball-approach-forehand", contactFile]
+      ? ["pickleball-ppa-approach", contactFile]
       : ["forehand-load", "forehand-contact"])[i] +
     ".webp";
   frame.alt = pickle
     ? i === 1
       ? contactAlt
-      : "A pickleball player runs to his right with the yellow ball still ahead of his paddle."
+      : "The player in red lowers his paddle as the yellow ball crosses the net above it."
     : "Tennis forehand at " + shots[i].textContent.toLowerCase();
 }
 function review(contact) {
@@ -54,10 +54,10 @@ function review(contact) {
   if (contact) showFrame(1);
   $("#tip").textContent = contact
     ? pickle
-      ? "Follow the yellow ball as the player reaches to his right. The arc marks where it meets the paddle on his running forehand."
+      ? "Compare the paddle below the incoming ball with its position at contact. The arc marks where the ball meets the rim."
       : "Compare the shoulder turn at load with the racket position at contact."
     : pickle
-      ? "Watch how the near player bends his knees to reach the ball, then steps back into a ready stance."
+      ? "Watch the player in red extend his free arm for balance as he reaches for the forehand."
       : "Tennis footage · Follow the near player’s hips and shoulders through the swing.";
 }
 function switchSport(i) {
@@ -79,7 +79,7 @@ function switchSport(i) {
   shots[0].textContent = pickle ? "Approach" : "Load";
   practice.alt = pickle ? contactAlt : tennisAlt;
   cue.textContent = pickle
-    ? "Reach out to your side to give your forehand room on the run."
+    ? "Extend your free arm for balance as you reach for the ball."
     : tennisCue;
   $$("[data-shot]").forEach((img) => {
     const file =
@@ -126,7 +126,7 @@ movePhones();
 const preload = new IntersectionObserver(
   ([entry]) => {
     if (entry.isIntersecting) {
-      video.preload = "metadata";
+      if (!pickle) video.preload = "metadata";
       preload.disconnect();
     }
   },
