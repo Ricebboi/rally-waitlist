@@ -14,6 +14,13 @@ const pickleball = {
     "Pickleball skeleton overlay. Watch the near player lunge and recover between shots.",
 };
 const frame = $(".frames img");
+const practice = $('[data-shot="contact"]');
+const cue = $("#cue");
+const tennisAlt = practice.alt;
+const tennisCue = cue.textContent;
+const contactAlt =
+  "The yellow ball meets the top edge of the black paddle on a running pickleball forehand.";
+const contactFile = "pickleball-contact-forehand";
 const choices = $$(".switch button");
 const modes = $$(".review > div:first-child button");
 const shots = $$(".frames button");
@@ -29,24 +36,25 @@ function showFrame(i) {
   frame.src =
     "media/" +
     (pickle
-      ? ["pickleball-replay", "pickleball-contact"]
+      ? ["pickleball-approach-forehand", contactFile]
       : ["forehand-load", "forehand-contact"])[i] +
     ".webp";
-  frame.alt =
-    (pickle ? "Pickleball backhand" : "Tennis forehand") +
-    " at " +
-    shots[i].textContent.toLowerCase();
+  frame.alt = pickle
+    ? i === 1
+      ? contactAlt
+      : "A pickleball player runs to his right with the yellow ball still ahead of his paddle."
+    : "Tennis forehand at " + shots[i].textContent.toLowerCase();
 }
 function review(contact) {
   select(modes, Number(contact));
   video.pause();
   video.hidden = contact;
   $(".frames").hidden = !contact;
-  $("#credit").hidden = !pickle || contact;
+  $("#credit").hidden = !pickle;
   if (contact) showFrame(1);
   $("#tip").textContent = contact
     ? pickle
-      ? "Compare the gap between ball and paddle just before contact and at impact."
+      ? "Follow the yellow ball as the player reaches to his right. The arc marks where it meets the paddle on his running forehand."
       : "Compare the shoulder turn at load with the racket position at contact."
     : pickle
       ? "Watch how the near player bends his knees to reach the ball, then steps back into a ready stance."
@@ -69,8 +77,16 @@ function switchSport(i) {
   video.src = demo.src;
   video.load();
   shots[0].textContent = pickle ? "Approach" : "Load";
+  practice.alt = pickle ? contactAlt : tennisAlt;
+  cue.textContent = pickle
+    ? "Reach out to your side to give your forehand room on the run."
+    : tennisCue;
   $$("[data-shot]").forEach((img) => {
-    img.src = "media/" + sport.toLowerCase() + "-" + img.dataset.shot + ".webp";
+    const file =
+      pickle && img === practice
+        ? contactFile
+        : sport.toLowerCase() + "-" + img.dataset.shot;
+    img.src = "media/" + file + ".webp";
     if (motion.matches)
       img.animate([{ opacity: 0.4 }, { opacity: 1 }], { duration: 420 });
   });
